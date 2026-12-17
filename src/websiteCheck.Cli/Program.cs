@@ -33,3 +33,13 @@ foreach(var v in result.Violations)
   Console.WriteLine($"  Rule: {v.Id}, affected elements: {v.Nodes.Length}");
   Console.WriteLine($"  More info: {v.HelpUrl}\n");
 }
+
+Console.WriteLine("Summary:");
+
+string[] levels = {"critical", "serious", "moderate", "minor"};
+
+foreach (var level in levels)
+{
+  int count = result.Violations.Count(v => v.Impact == level);
+  Console.WriteLine($"{level}: {count}");
+}
