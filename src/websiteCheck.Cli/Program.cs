@@ -43,3 +43,21 @@ foreach (var level in levels)
   int count = result.Violations.Count(v => v.Impact == level);
   Console.WriteLine($"{level}: {count}");
 }
+
+foreach (var v in result.Violations)
+{
+    Console.WriteLine($"[{v.Impact}] {v.Help}");
+    Console.WriteLine($"  Rule: {v.Id}, affected elements: {v.Nodes.Length}");
+    Console.WriteLine($"  More info: {v.HelpUrl}");
+
+    // show each affected HTML element (shortened if too long)
+    foreach (var node in v.Nodes)
+    {
+        string html = node.Html.Length > 120
+            ? node.Html[..120] + "..."
+            : node.Html;
+        Console.WriteLine($"    -> {html}");
+    }
+
+    Console.WriteLine();
+}
