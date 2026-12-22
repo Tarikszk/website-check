@@ -27,6 +27,8 @@ var result = await page.RunAxe();
 // Show the results
 Console.WriteLine($"Found {result.Violations.Length} types of issues:\n");
 
+Console.WriteLine("Summary:");
+
 string[] levels = {"critical", "serious", "moderate", "minor"};
 
 foreach (var level in levels)
