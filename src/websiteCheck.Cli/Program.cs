@@ -27,13 +27,6 @@ var result = await page.RunAxe();
 // Show the results
 Console.WriteLine($"Found {result.Violations.Length} types of issues:\n");
 
-foreach(var v in result.Violations)
-{
-  Console.WriteLine($"[{v.Impact}]{v.Help}");
-  Console.WriteLine($"  Rule: {v.Id}, affected elements: {v.Nodes.Length}");
-  Console.WriteLine($"  More info: {v.HelpUrl}\n");
-}
-
 Console.WriteLine("Summary:");
 
 string[] levels = {"critical", "serious", "moderate", "minor"};
